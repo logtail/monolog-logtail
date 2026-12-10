@@ -89,7 +89,7 @@ final class LogtailHandlerBuilder
     }
 
     /**
-     * Sets how many entries should be buffered at most, beyond that the oldest items are flushed or removed from the buffer.
+     * Sets how many entries should be buffered at most, beyond that the buffer is flushed or its oldest entry is discarded, see withFlushOnOverflow().
      *
      * @param  int  $bufferLimit
      * @return self Always returns new immutable instance
@@ -103,7 +103,7 @@ final class LogtailHandlerBuilder
     }
 
     /**
-     * Sets whether the buffer is flushed (true) or discarded (false) when the max size has been reached.
+     * Sets whether the buffer is flushed (true, default) or its oldest entry is discarded (false) when the max size has been reached.
      *
      * @param  bool $flushOnOverflow
      * @return self Always returns new immutable instance
