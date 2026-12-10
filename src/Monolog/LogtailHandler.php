@@ -33,8 +33,8 @@ class LogtailHandler extends BufferHandler
      * @param int|string|Level $level               The minimum logging level at which this handler will be triggered
      * @param bool             $bubble              Whether the messages that are handled can bubble up the stack or not
      * @param string           $endpoint            Logtail ingesting endpoint
-     * @param int              $bufferLimit         How many entries should be buffered at most, beyond that the oldest items are removed from the buffer
-     * @param bool             $flushOnOverflow     If true, the buffer is flushed when the max size has been reached, by default oldest entries are discarded
+     * @param int              $bufferLimit         How many entries should be buffered at most, see $flushOnOverflow for what happens beyond that
+     * @param bool             $flushOnOverflow     If true (default), the buffer is flushed when the max size has been reached, if false the oldest entry is discarded
      * @param int              $connectionTimeoutMs The maximum time in milliseconds that you allow the connection phase to the server to take
      * @param int              $timeoutMs           The maximum time in milliseconds that you allow a transfer operation to take
      * @param int|null         $flushIntervalMs     The time in milliseconds after which next log record will trigger flushing all logs. Null to disable
